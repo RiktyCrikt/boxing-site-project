@@ -20,12 +20,9 @@ $statement->execute();
         <ul>
             <?php while ($row = $statement->fetch()): ?>
                 <li class="boxer-item">
-                    <h2><?= $row['first_name'] ?> <?= $row['last_name'] ?> <small>(<?= $row['status'] ?>)</small></h2>
-
-
-
-
-
+                    <a href='boxer-pro.php?boxer_id=<?= $row['boxer_id'] ?>'>
+                        <h2><?= $row['first_name'] ?> <?= $row['last_name'] ?> <small>(<?= $row['status'] ?>)</small></h2>
+                    </a>
                 </li>
             <?php endwhile ?>
         </ul>

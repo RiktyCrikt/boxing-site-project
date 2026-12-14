@@ -17,30 +17,30 @@ $statement->execute();
 
 <body>
     <?php include('header.php') ?>
-    <h1>Newsfeed</h1>
+    <h2>Newsfeed</h2>
     <div class="news-board">
         <ul>
-            <?php while($row = $statement->fetch()): ?>
+            <?php while ($row = $statement->fetch()): ?>
                 <li class="blog-post">
-                    <h2 class="post-title"><a href='post.php?id=<?=$row['id']?>'><?= $row['title'] ?></a></h2>
+                    <h3 class="post-title"><a href='post.php?id=<?= $row['id'] ?>'><?= $row['title'] ?></a></h3>
                     <small>
-                        <?php   
-                                $date=date_create($row['stamp']);
-                                echo date_format($date, "F j, Y, g:i a");
-                        ?>   
+                        <?php
+                        $date = date_create($row['stamp']);
+                        echo date_format($date, "F j, Y, g:i a");
+                        ?>
                     </small>
 
-                    <?php if(strlen($row['content']) > 200): ?>
-                        <p><?= substr($row['content'], 0, 199) ?> ... <a href='post.php?id=<?=$row['id']?>'>Read More</a></p>
+                    <?php if (strlen($row['content']) > 200): ?>
+                        <p><?= substr($row['content'], 0, 199) ?> ... <a href='post.php?id=<?= $row['id'] ?>'>Read More</a></p>
                     <?php else: ?>
                         <p><?= $row['content'] ?></p>
                     <?php endif ?>
-                    
-                    
-                    
+
+
+
                 </li>
             <?php endwhile ?>
-        </ul>    
+        </ul>
     </div>
 </body>
 
