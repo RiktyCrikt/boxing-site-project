@@ -4,7 +4,7 @@
                 <nav>
                         <ul>
                                 <li><a href="index.php">Club News</a></li>
-                                <!-- <li><a href="newPost.php">New Post</a></li> -->
+                                <li><a href="boxers.php">Our Team</a></li>
                         </ul>
                 </nav>
         </header>
