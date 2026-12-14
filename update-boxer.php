@@ -6,6 +6,9 @@
  * Description: 
  *  This page will be used to update boxer profiles
  */
+
+require('connect.php');
+require('authenticate.php');
 ?>
 
 <!DOCTYPE html>
