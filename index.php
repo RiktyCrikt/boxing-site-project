@@ -1,9 +1,9 @@
 <?php
 require('connect.php');
+$query = "SELECT * FROM posts ORDER By stamp DESC LIMIT 5";
+$statement = $db->prepare($query);
+$statement->execute();
 
-$query = "SELECT * FROM boxers";
-$statement = $db->prepare($query); // Returns a PDOStatement object.
-$statement->execute(); // The query is now executed.
 ?>
 
 <!DOCTYPE html>
@@ -16,12 +16,31 @@ $statement->execute(); // The query is now executed.
 </head>
 
 <body>
-    <h1>Found <?= $statement->rowCount() ?> Rows</h1>
-    <ul>
-        <?php while ($row = $statement->fetch()): ?>
-            <li><?= $row['first_name'] ?> "<?= $row['alias'] ?>" <?= $row['last_name'] ?></li>
-        <?php endwhile ?>
-    </ul>
+    <h1>Newsfeed</h1>
+    <div class="new-posts">
+        <ul>
+            <?php while($row = $statement->fetch()): ?>
+                <li class="blog-post">
+                    <h2 class="post-title"><a href='post.php?id=<?=$row['id']?>'><?= $row['title'] ?></a></h2>
+                    <small>
+                        <?php   
+                                $date=date_create($row['stamp']);
+                                echo date_format($date, "F j, Y, g:i a");
+                        ?>   
+                    </small>
+
+                    <?php if(strlen($row['content']) > 200): ?>
+                        <p><?= substr($row['content'], 0, 199) ?> ... <a href='post.php?id=<?=$row['id']?>'>Read More</a></p>
+                    <?php else: ?>
+                        <p><?= $row['content'] ?></p>
+                    <?php endif ?>
+                    
+                    
+                    
+                </li>
+            <?php endwhile ?>
+        </ul>    
+    </div>
 </body>
 
 </html>
