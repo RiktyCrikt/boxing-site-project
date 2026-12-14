@@ -16,8 +16,9 @@ $statement->execute();
 </head>
 
 <body>
+    <?php include('header.php') ?>
     <h1>Newsfeed</h1>
-    <div class="new-posts">
+    <div class="news-board">
         <ul>
             <?php while($row = $statement->fetch()): ?>
                 <li class="blog-post">
