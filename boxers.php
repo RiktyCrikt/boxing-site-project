@@ -1,11 +1,52 @@
 <?php
 require('connect.php');
 include('header.php');
-$query = "SELECT * FROM boxers ORDER By first_name, last_name";
+
+
+
+// $div_id = filter_input(INPUT_GET, 'filter', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'all';
+
+// switch ($div_id) {
+//     case '1':
+//     case '2':
+//     case '3':
+//     case '4':
+//     case '5':
+//         $query = "SELECT * FROM boxers WHERE division_id = :division_id ORDER BY first_name, last_name ASC";
+//         $statement = $db->prepare($query);
+//         $statement->bindValue(':division_id', $div_id, PDO::PARAM_INT);
+
+//         break;
+//     default:
+//         $query = "SELECT * FROM boxers ORDER By first_name, last_name";
+//         $statement = $db->prepare($query);
+// }
+
+$filter = filter_input(INPUT_GET, 'filter', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'all';
+
+switch ($filter) {
+    case 'lightweight':
+        $query = "SELECT * FROM boxers WHERE division_id = 1 ORDER BY first_name, last_name ASC";
+        break;
+    case 'welterweight':
+        $query = "SELECT * FROM boxers WHERE division_id = 2 ORDER BY first_name, last_name ASC";
+        break;
+    case 'middleweight':
+        $query = "SELECT * FROM boxers WHERE division_id = 3 ORDER BY first_name, last_name ASC";
+        break;
+    case 'cruiserweight':
+        $query = "SELECT * FROM boxers WHERE division_id = 4 ORDER BY first_name, last_name ASC";
+        break;
+    case 'heavyweight':
+        $query = "SELECT * FROM boxers WHERE division_id = 5 ORDER BY first_name, last_name ASC";
+        break;
+    default:
+        $query = "SELECT * FROM boxers ORDER By first_name, last_name";
+}
+
 $statement = $db->prepare($query);
 $statement->execute();
 
-$filter = filter_input(INPUT_GET, 'filter', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'all';
 
 
 ?>

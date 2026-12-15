@@ -5,7 +5,7 @@
                 <ul>
                         <li><a href="index.php">Club News</a></li>
                         <li><a href="boxers.php">Team NWBC</a></li>
-                        <li><a href="admin-hub.php">login</a></li>
+                        <li><a href="admin-hub.php">admin</a></li>
                 </ul>
         </nav>
 </header>
