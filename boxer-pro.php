@@ -9,6 +9,7 @@
  */
 
 require('connect.php');
+include('header.php');
 
 $query = "SELECT * FROM boxers WHERE boxer_id = :boxer_id LIMIT 1";
 $statement = $db->prepare($query);
@@ -32,7 +33,6 @@ $row = $statement->fetch();
 </head>
 
 <body>
-    <?php include('header.php') ?>
     <?php if ($row['alias'] != ''): ?>
         <h1> <?= $row['first_name'] ?> "<?= $row['alias'] ?>" <?= $row['last_name'] ?></h1>
     <?php else: ?>

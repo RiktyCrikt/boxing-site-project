@@ -4,7 +4,7 @@
         <nav>
                 <ul>
                         <li><a href="index.php">Club News</a></li>
-                        <li><a href="boxers.php">Our Team</a></li>
+                        <li><a href="boxers.php">Team NWBC</a></li>
                         <li><a href="admin-hub.php">login</a></li>
                 </ul>
         </nav>

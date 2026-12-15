@@ -1,8 +1,13 @@
 <?php
 require('connect.php');
+include('header.php');
 $query = "SELECT * FROM boxers ORDER By first_name, last_name";
 $statement = $db->prepare($query);
 $statement->execute();
+
+$filter = filter_input(INPUT_GET, 'filter', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'all';
+
+
 ?>
 
 <!DOCTYPE html>
@@ -15,7 +20,21 @@ $statement->execute();
 </head>
 
 <body>
-    <?php include('header.php') ?>
+    <form action="boxers.php">
+        <label for="filter"> categories:</label>
+        <select name="filter" id="filter">
+            <option value="all" <?= $filter == 'all' ? 'selected' : '' ?>>all</option>
+            <option value="lightweight" <?= $filter == 'lightweight' ? 'selected' : '' ?>>lightweight</option>
+            <option value="welterweight" <?= $filter == 'welterweight' ? 'selected' : '' ?>>welterweight</option>
+            <option value="middleweight" <?= $filter == 'middleweight' ? 'selected' : '' ?>>middleweight</option>
+            <option value="cruiserweight" <?= $filter == 'cruiserweight' ? 'selected' : '' ?>>cruiserweight</option>
+            <option value="heavyweight" <?= $filter == 'heavyweight' ? 'selected' : '' ?>>heavyweight</option>
+        </select>
+        <input type="submit" Value="filter" />
+    </form>
+
+
+
     <div class="boxer-list">
         <ul>
             <?php while ($row = $statement->fetch()): ?>

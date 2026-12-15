@@ -1,6 +1,15 @@
 <?php
+
+/**
+ * Name: Christopher Tabios
+ * Date: 12-14-2026
+ * Description:
+ *  This is the homepage where the admin will also update the user
+ *  audience on all things concerning the boxing club.
+ */
 require('connect.php');
-$query = "SELECT * FROM posts ORDER By stamp DESC LIMIT 5";
+include('header.php');
+$query = "SELECT * FROM posts ORDER By stamp DESC LIMIT 10";
 $statement = $db->prepare($query);
 $statement->execute();
 
@@ -16,7 +25,6 @@ $statement->execute();
 </head>
 
 <body>
-    <?php include('header.php') ?>
     <h2>Newsfeed</h2>
     <div class="news-board">
         <ul>

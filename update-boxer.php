@@ -8,6 +8,7 @@
  */
 
 require('connect.php');
+include('header.php');
 require('authenticate.php');
 ?>
 

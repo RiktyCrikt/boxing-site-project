@@ -8,7 +8,9 @@
  *  be a directory things the admin can do. 
  */
 require('connect.php');
+include('header.php');
 require('authenticate.php');
+
 ?>
 
 <!DOCTYPE html>
@@ -21,7 +23,10 @@ require('authenticate.php');
 </head>
 
 <body>
-
+    <h2>Welcome, Admin! (input username here)</h2>
+    <section>
+        <h3>What would you like to do?</h3>
+    </section>
 </body>
 
 </html>
