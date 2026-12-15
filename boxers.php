@@ -25,19 +25,19 @@ include('header.php');
 $filter = filter_input(INPUT_GET, 'filter', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'all';
 
 switch ($filter) {
-    case 'lightweight':
+    case 'Lightweight':
         $query = "SELECT * FROM boxers WHERE division_id = 1 ORDER BY first_name, last_name ASC";
         break;
-    case 'welterweight':
+    case 'Welterweight':
         $query = "SELECT * FROM boxers WHERE division_id = 2 ORDER BY first_name, last_name ASC";
         break;
-    case 'middleweight':
+    case 'Middleweight':
         $query = "SELECT * FROM boxers WHERE division_id = 3 ORDER BY first_name, last_name ASC";
         break;
-    case 'cruiserweight':
+    case 'Cruiserweight':
         $query = "SELECT * FROM boxers WHERE division_id = 4 ORDER BY first_name, last_name ASC";
         break;
-    case 'heavyweight':
+    case 'Heavyweight':
         $query = "SELECT * FROM boxers WHERE division_id = 5 ORDER BY first_name, last_name ASC";
         break;
     default:
@@ -61,23 +61,26 @@ $statement->execute();
 </head>
 
 <body>
+
+
+
     <form action="boxers.php">
         <label for="filter"> categories:</label>
         <select name="filter" id="filter">
-            <option value="all" <?= $filter == 'all' ? 'selected' : '' ?>>all</option>
+            <option value="All" <?= $filter == 'All' ? 'selected' : '' ?>>all</option>
             <option value="" disabled> ---- divisions ----</option>
-            <option value="lightweight" <?= $filter == 'lightweight' ? 'selected' : '' ?>>lightweight</option>
-            <option value="welterweight" <?= $filter == 'welterweight' ? 'selected' : '' ?>>welterweight</option>
-            <option value="middleweight" <?= $filter == 'middleweight' ? 'selected' : '' ?>>middleweight</option>
-            <option value="cruiserweight" <?= $filter == 'cruiserweight' ? 'selected' : '' ?>>cruiserweight</option>
-            <option value="heavyweight" <?= $filter == 'heavyweight' ? 'selected' : '' ?>>heavyweight</option>
+            <option value="Lightweight" <?= $filter == 'Lightweight' ? 'selected' : '' ?>>lightweight</option>
+            <option value="Welterweight" <?= $filter == 'Welterweight' ? 'selected' : '' ?>>welterweight</option>
+            <option value="Middleweight" <?= $filter == 'Middleweight' ? 'selected' : '' ?>>middleweight</option>
+            <option value="Cruiserweight" <?= $filter == 'Cruiserweight' ? 'selected' : '' ?>>cruiserweight</option>
+            <option value="Heavyweight" <?= $filter == 'Heavyweight' ? 'selected' : '' ?>>heavyweight</option>
             <option value="" disabled>---- countries ----</option>
         </select>
         <input type="submit" Value="filter" />
     </form>
 
 
-
+    <h2> <?= $filter ?> Boxers</h2>
     <div class="boxer-list">
         <ul>
             <?php while ($row = $statement->fetch()): ?>
