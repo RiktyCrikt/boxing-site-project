@@ -26,7 +26,7 @@ require('authenticate.php');
     <h2>Welcome, Admin! (input username here)</h2>
     <h3>What would you like to do?</h3>
     <section id="admin-options">
-        <a href="">
+        <a href="newBoxer.php">
             <h3>Add profiles</h3>
         </a>
         <a href="">

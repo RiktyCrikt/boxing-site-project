@@ -59,6 +59,8 @@ if (!$row) {
     <p>Date of Birth: <?= $row['date_of_birth'] ?> (<?= $row['age'] ?>)</p>
     <p>Division: <?= $row['division_name'] ?> </p>
     <p>Stance: <?= $row['stance'] ?></p>
+    <p>Height: <?= $row['height_cm'] ?></p>
+    <p>Reach: <?= $row['reach_cm'] ?></p>
 
 </body>
 

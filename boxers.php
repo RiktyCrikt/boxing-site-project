@@ -22,7 +22,7 @@ include('header.php');
 //         $statement = $db->prepare($query);
 // }
 
-$filter = filter_input(INPUT_GET, 'filter', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'all';
+$filter = filter_input(INPUT_GET, 'filter', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'All';
 
 switch ($filter) {
     case 'Lightweight':
@@ -39,6 +39,9 @@ switch ($filter) {
         break;
     case 'Heavyweight':
         $query = "SELECT * FROM boxers WHERE division_id = 5 ORDER BY first_name, last_name ASC";
+        break;
+    case 'Active':
+        $query = "SELECT * FROM boxers WHERE status = 'active' ORDER BY first_name, last_name ASC";
         break;
     default:
         $query = "SELECT * FROM boxers ORDER By first_name, last_name";
@@ -68,13 +71,13 @@ $statement->execute();
         <label for="filter"> categories:</label>
         <select name="filter" id="filter">
             <option value="All" <?= $filter == 'All' ? 'selected' : '' ?>>all</option>
+            <option value="Active" <?= $filter == 'Active' ? 'selected' : '' ?>>active</option>
             <option value="" disabled> ---- divisions ----</option>
             <option value="Lightweight" <?= $filter == 'Lightweight' ? 'selected' : '' ?>>lightweight</option>
             <option value="Welterweight" <?= $filter == 'Welterweight' ? 'selected' : '' ?>>welterweight</option>
             <option value="Middleweight" <?= $filter == 'Middleweight' ? 'selected' : '' ?>>middleweight</option>
             <option value="Cruiserweight" <?= $filter == 'Cruiserweight' ? 'selected' : '' ?>>cruiserweight</option>
             <option value="Heavyweight" <?= $filter == 'Heavyweight' ? 'selected' : '' ?>>heavyweight</option>
-            <option value="" disabled>---- countries ----</option>
         </select>
         <input type="submit" Value="filter" />
     </form>
