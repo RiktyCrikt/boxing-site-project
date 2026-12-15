@@ -65,11 +65,13 @@ $statement->execute();
         <label for="filter"> categories:</label>
         <select name="filter" id="filter">
             <option value="all" <?= $filter == 'all' ? 'selected' : '' ?>>all</option>
+            <option value="" disabled> ---- divisions ----</option>
             <option value="lightweight" <?= $filter == 'lightweight' ? 'selected' : '' ?>>lightweight</option>
             <option value="welterweight" <?= $filter == 'welterweight' ? 'selected' : '' ?>>welterweight</option>
             <option value="middleweight" <?= $filter == 'middleweight' ? 'selected' : '' ?>>middleweight</option>
             <option value="cruiserweight" <?= $filter == 'cruiserweight' ? 'selected' : '' ?>>cruiserweight</option>
             <option value="heavyweight" <?= $filter == 'heavyweight' ? 'selected' : '' ?>>heavyweight</option>
+            <option value="" disabled>---- countries ----</option>
         </select>
         <input type="submit" Value="filter" />
     </form>

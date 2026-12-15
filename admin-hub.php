@@ -24,8 +24,14 @@ require('authenticate.php');
 
 <body>
     <h2>Welcome, Admin! (input username here)</h2>
+    <h3>What would you like to do?</h3>
     <section>
-        <h3>What would you like to do?</h3>
+        <a href="">
+            <h3>Add profiles</h3>
+        </a>
+        <a href="">
+            <h3>Delete Profiles</h3>
+        </a>
     </section>
 </body>
 
