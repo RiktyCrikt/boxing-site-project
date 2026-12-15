@@ -35,6 +35,9 @@ require('authenticate.php');
         <a href="">
             <h3>Create Post</h3>
         </a>
+        <a href="">
+            <h3>Update/Delete Post</h3>
+        </a>
     </section>
 </body>
 
