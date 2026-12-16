@@ -1,4 +1,9 @@
 <?php
+include('header.php');
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use Gumlet\ImageResize;
 
 /*******w******** 
     
@@ -48,6 +53,14 @@ if ($image_upload_detected) {
 
     if (file_is_an_image($temporary_image_path, $new_image_path)) {
         move_uploaded_file($temporary_image_path, $new_image_path);
+        if (mime_content_type($new_image_path) != 'application/pdf') {
+            $filename = pathinfo($new_image_path, PATHINFO_FILENAME);
+            $destination = __DIR__ . '/uploads/';
+            $image = new ImageResize($new_image_path);
+            $image
+                ->resizeToWidth(400)
+                ->save($destination . "" . $filename . "" . "_medium" . "." . pathinfo($new_image_path, PATHINFO_EXTENSION));
+        }
     }
 }
 
@@ -66,7 +79,6 @@ if ($image_upload_detected) {
 
 <body>
     <!-- Remember that alternative syntax is good and html inside php is bad -->
-    <?php include('header.php'); ?>
 
     <form method="post" action="processBoxer.php" enctype="multipart/form-data">
         <fieldset>

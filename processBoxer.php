@@ -8,6 +8,11 @@
         Handles the the processing of actions for the webpages
  ****************/
 
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use Gumlet\ImageResize;
+
 require('connect.php');
 include('header.php');
 $success = null;
@@ -134,6 +139,15 @@ if ($_POST['action'] === 'Add Boxer') {
 
             if (file_is_an_image($temporary_image_path, $new_image_path)) {
                 move_uploaded_file($temporary_image_path, $new_image_path);
+
+                if (mime_content_type($new_image_path) != 'application/pdf') {
+                    $filename = pathinfo($new_image_path, PATHINFO_FILENAME);
+                    $destination = __DIR__ . '/uploads/';
+                    $image = new ImageResize($new_image_path);
+                    $image
+                        ->resizeToWidth(300)
+                        ->save($destination . "" . $image_filename);
+                }
                 $query = "INSERT INTO images (boxer_id, file_name)
           VALUES (:boxer_id, :file_name)";
 

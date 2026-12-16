@@ -57,7 +57,7 @@ if (!$row) {
 
     <?php endif ?>
     <?php if ($row['file_name']): ?>
-        <img style="width: 250px;" id=boxer_pic src="./uploads/<?= $row['file_name'] ?>" alt="<?= $row['first_name'] ?> <?= $row['alias'] ?> <?= $row['last_name'] ?>">
+        <img id=boxer_pic src="./uploads/<?= $row['file_name'] ?>" alt="<?= $row['first_name'] ?> <?= $row['alias'] ?> <?= $row['last_name'] ?>">
     <?php endif ?>
     <p>Status: <?= $row['status'] ?></p>
     <p>Record: <?= $row['wins'] ?>-<?= $row['losses'] ?>-<?= $row['draws'] ?> (<?= $row['knockouts'] ?> KO, <?= $row['no_contests'] ?> NC)</p>
