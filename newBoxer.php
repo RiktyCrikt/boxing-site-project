@@ -68,7 +68,7 @@ if ($image_upload_detected) {
     <!-- Remember that alternative syntax is good and html inside php is bad -->
     <?php include('header.php'); ?>
 
-    <form method="post" action="processBoxer.php">
+    <form method="post" action="processBoxer.php" enctype="multipart/form-data">
         <fieldset>
             <legend>New Boxer:</legend>
 
