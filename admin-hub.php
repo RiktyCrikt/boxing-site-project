@@ -25,7 +25,7 @@ require('authenticate.php');
 
 <body>
 
-    <h2>Welcome, Admin! (input username here)</h2>
+    <h2>Welcome, Admin!</h2>
     <main class="admin-page">
         <h3>What would you like to do?</h3>
         <section id="admin-options">
