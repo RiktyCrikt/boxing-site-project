@@ -9,6 +9,7 @@
  ****************/
 
 require('connect.php');
+require('authenticate.php');
 $success = null;
 
 if ($_POST['action'] === 'Post') {

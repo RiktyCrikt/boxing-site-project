@@ -13,6 +13,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 use Gumlet\ImageResize;
 
+require('authenticate.php');
 require('connect.php');
 include('header.php');
 $success = null;
