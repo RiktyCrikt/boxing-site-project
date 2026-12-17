@@ -205,6 +205,7 @@ if (isset($_GET['boxer_id'])) {
                 </fieldset>
                 <p>
                     <input type="submit" name="action" value="Update Boxer">
+                    <input type="submit" name="action" value="Delete Boxer" onclick="return confirm ('Delete Boxer?')">
                 </p>
 
             </fieldset>

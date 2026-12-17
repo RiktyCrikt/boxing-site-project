@@ -292,7 +292,20 @@ if ($_POST['action'] === 'Add Boxer') {
 
         $success = 1;
     }
-} else if ($_POST['action'] === "Delete") {
+} else if ($_POST['action'] === "Delete Boxer") {
+    if (isset($_POST['file_name'])) {
+        $filePath = "uploads/{$_POST['file_name']}";
+        if (is_file($filePath)) {
+            if (unlink($filePath)) {
+                echo "File deleted from system.";
+            } else {
+                echo "Error deleting the file. Check folder permissions.";
+            }
+        } else {
+            echo "File does not exist.";
+        }
+    }
+
     $boxer_id = filter_input(INPUT_POST, 'boxer_id', FILTER_SANITIZE_NUMBER_INT);
     $query = "DELETE FROM boxers WHERE boxer_id = :boxer_id LIMIT 1";
     $statement = $db->prepare($query);

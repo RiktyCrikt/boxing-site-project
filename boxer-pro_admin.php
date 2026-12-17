@@ -54,7 +54,7 @@ if (!$row) {
         <h1> <?= $row['first_name'] ?> "<?= $row['alias'] ?>" <?= $row['last_name'] ?> <sub><a href="update-boxer.php?boxer_id=<?= $row['boxer_id'] ?>">(edit)</a>
             </sub></h1>
     <?php else: ?>
-        <h1> <?= $row['first_name'] ?> <?= $row['last_name'] ?><small><a href="update-boxer.php?boxer_id=<?= $row['boxer_id'] ?>">edit</a>
+        <h1> <?= $row['first_name'] ?> <?= $row['last_name'] ?><small><a href="update-boxer.php?boxer_id=<?= $row['boxer_id'] ?>">(edit)</a>
             </small></h1>
     <?php endif ?>
 
