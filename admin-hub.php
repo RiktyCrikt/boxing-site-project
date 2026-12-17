@@ -29,7 +29,7 @@ require('authenticate.php');
         <a href="newBoxer.php">
             <h3>Add profiles</h3>
         </a>
-        <a href="">
+        <a href="boxers_admin.php">
             <h3>Update/Delete Profiles</h3>
         </a>
         <a href="">
