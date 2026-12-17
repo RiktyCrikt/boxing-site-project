@@ -8,4 +8,12 @@
                         <li><a href="admin-hub.php">admin</a></li>
                 </ul>
         </nav>
+        <div id="search">
+                <form action="boxers.php" method="POST">
+                        <input type="text" id="search-term" name="search-term">
+
+                        <button type="submit">Search</button>
+                </form>
+        </div>
 </header>
+<link rel="stylesheet" href="main.css" />

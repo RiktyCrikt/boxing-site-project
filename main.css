@@ -1,0 +1,374 @@
+/* body {
+  background-color: navy;
+} */
+
+header {
+  background-color: #151515;
+  color: white;
+  padding: 25px 40px;
+  border-bottom: 5px solid #c91e25;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+header h1 a {
+  color: white;
+  text-decoration: none;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+header nav a:hover {
+  color: #c91e25;
+}
+
+#search form {
+  display: flex;
+  gap: 8px;
+}
+
+#search input {
+  background-color: #262626;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 10px 15px;
+  min-width: 0;
+  width: 100%;
+}
+
+#search button {
+  background-color: #c91e25;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#search button:hover {
+  background-color: #991b1b;
+}
+
+#search form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#search input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+#search button {
+  padding: 10px 16px;
+  background-color: #b91c1c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#search button:hover {
+  background-color: #991b1b;
+}
+
+#search input:focus {
+  outline: 2px solid #b91c1c;
+}
+body {
+  background-color: #262626;
+}
+
+body > h2 {
+  max-width: 1000px;
+  margin: 40px auto 25px;
+  padding-left: 15px;
+  border-left: 5px solid #c91e25;
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.news-board {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.news-board ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.blog-post {
+  background-color: white;
+  padding: 25px;
+  border-left: 4px solid #c91e25;
+  border-radius: 6px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.blog-post:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.post-title {
+  font-size: 26px;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.post-title a {
+  color: #151515;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.post-title a:hover {
+  color: #c91e25;
+}
+
+.blog-post small {
+  display: block;
+  color: #777;
+  font-size: 13px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.blog-post p {
+  color: #444;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 15px 0 0;
+}
+
+.blog-post p a {
+  color: #c91e25;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.blog-post p a:hover {
+  text-decoration: underline;
+}
+
+.post-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.full-post {
+  background-color: white;
+  padding: 40px;
+  border-top: 5px solid #c91e25;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Admin Page */
+
+.admin-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.admin-page h2 {
+  font-size: 32px;
+  color: #151515;
+  margin-bottom: 10px;
+}
+
+.admin-page > h3 {
+  color: #777;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+/* Admin Options */
+
+#admin-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+#admin-options a {
+  background-color: white;
+  color: #151515;
+  text-decoration: none;
+  padding: 40px 20px;
+  border-top: 4px solid #c91e25;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.2s ease;
+}
+
+#admin-options h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+#admin-options a:hover {
+  background-color: #c91e25;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.team-page {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.boxer-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 50%;
+  gap: 15px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.boxer-filter label {
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.boxer-filter select {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.boxer-filter input[type="submit"] {
+  background-color: #c91e25;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.boxer-filter input[type="submit"]:hover {
+  background-color: #991b1b;
+}
+
+.team-title {
+  font-size: 30px;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-left: 5px solid #c91e25;
+  padding-left: 15px;
+  margin: 30px 0 20px;
+}
+
+.boxer-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.boxer-item {
+  background-color: white;
+  border-left: 4px solid #c91e25;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.2s ease;
+}
+
+.boxer-item a {
+  display: block;
+  padding: 20px;
+  color: #151515;
+  text-decoration: none;
+}
+
+.boxer-item h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.boxer-item small {
+  display: block;
+  font-size: 14px;
+  font-weight: normal;
+  color: #777;
+  margin-top: 5px;
+}
+
+.boxer-item:hover {
+  background-color: #151515;
+  transform: translateY(-3px);
+}
+
+.boxer-item:hover a {
+  color: white;
+}
+
+.boxer-item:hover small {
+  color: #ccc;
+}

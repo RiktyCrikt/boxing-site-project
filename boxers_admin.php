@@ -4,26 +4,17 @@ require('authenticate.php');
 include('header.php');
 
 
-$filter = filter_input(INPUT_GET, 'filter', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'All';
+$filter = filter_input(INPUT_GET, 'sort', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'first_last';
 
 switch ($filter) {
-    case 'Lightweight':
-        $query = "SELECT * FROM boxers WHERE division_id = 1 ORDER BY first_name, last_name ASC";
+    case 'first_last':
+        $query = "SELECT * FROM boxers ORDER BY first_name, last_name ASC";
         break;
-    case 'Welterweight':
-        $query = "SELECT * FROM boxers WHERE division_id = 2 ORDER BY first_name, last_name ASC";
+    case 'created_at':
+        $query = "SELECT * FROM boxers ORDER BY created_at DESC";
         break;
-    case 'Middleweight':
-        $query = "SELECT * FROM boxers WHERE division_id = 3 ORDER BY first_name, last_name ASC";
-        break;
-    case 'Cruiserweight':
-        $query = "SELECT * FROM boxers WHERE division_id = 4 ORDER BY first_name, last_name ASC";
-        break;
-    case 'Heavyweight':
-        $query = "SELECT * FROM boxers WHERE division_id = 5 ORDER BY first_name, last_name ASC";
-        break;
-    case 'Active':
-        $query = "SELECT * FROM boxers WHERE status = 'active' ORDER BY first_name, last_name ASC";
+    case 'updated_at':
+        $query = "SELECT * FROM boxers  ORDER BY updated_at DESC";
         break;
     default:
         $query = "SELECT * FROM boxers ORDER By first_name, last_name";
@@ -42,41 +33,41 @@ $statement->execute();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css" />
     <title>Update Boxers</title>
 </head>
 
 <body>
-    <h2>Choose a boxer to edit:</h2>
+    <main class="team-page">
 
 
-    <form action="boxers.php">
-        <label for="filter"> categories:</label>
-        <select name="filter" id="filter">
-            <option value="All" <?= $filter == 'All' ? 'selected' : '' ?>>all</option>
-            <option value="Active" <?= $filter == 'Active' ? 'selected' : '' ?>>active</option>
-            <option value="" disabled> ---- divisions ----</option>
-            <option value="Lightweight" <?= $filter == 'Lightweight' ? 'selected' : '' ?>>lightweight</option>
-            <option value="Welterweight" <?= $filter == 'Welterweight' ? 'selected' : '' ?>>welterweight</option>
-            <option value="Middleweight" <?= $filter == 'Middleweight' ? 'selected' : '' ?>>middleweight</option>
-            <option value="Cruiserweight" <?= $filter == 'Cruiserweight' ? 'selected' : '' ?>>cruiserweight</option>
-            <option value="Heavyweight" <?= $filter == 'Heavyweight' ? 'selected' : '' ?>>heavyweight</option>
-        </select>
-        <input type="submit" Value="filter" />
-    </form>
+
+        <form action="boxers_admin.php" class="boxer-filter">
+            <label for="sort"> sort by:</label>
+            <select name="sort" id="sort">
+                <option value="first_last" <?= $filter == 'first_last' ? 'selected' : '' ?>>Name</option>
+                <option value="created_at" <?= $filter == 'created_at' ? 'selected' : '' ?>>Create Date</option>
+                <option value="updated_at" <?= $filter == 'updated_at' ? 'selected' : '' ?>>Update Date</option>
+            </select>
+            <input type="submit" Value="sort" />
+        </form>
+        <h2 class="team-title">Choose a boxer to edit:</h2>
 
 
-    <h2> <?= $filter ?> Boxers</h2>
-    <div class="boxer-list">
-        <ul>
-            <?php while ($row = $statement->fetch()): ?>
-                <li class="boxer-item">
-                    <a href='boxer-pro_admin.php?boxer_id=<?= $row['boxer_id'] ?>'>
-                        <h2><?= $row['first_name'] ?> <?= $row['last_name'] ?> <small>(<?= $row['status'] ?>)</small></h2>
-                    </a>
-                </li>
-            <?php endwhile ?>
-        </ul>
-    </div>
+        <div class="boxer-list">
+            <ul>
+                <?php while ($row = $statement->fetch()): ?>
+                    <li class="boxer-item">
+                        <a href='boxer-pro_admin.php?boxer_id=<?= $row['boxer_id'] ?>'>
+                            <h2><?= $row['first_name'] ?> <?= $row['last_name'] ?> <small>(<?= $row['status'] ?>)</small></h2>
+                        </a>
+                    </li>
+                <?php endwhile ?>
+            </ul>
+        </div>
+</body>
+</main>
+
 </body>
 
 </html>

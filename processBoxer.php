@@ -63,9 +63,9 @@ if ($_POST['action'] === 'Add Boxer') {
     if ($_POST && !empty($_POST['first_name']) && !empty($_POST['last_name'])) {
 
         // santizing...
-        $first_name = filter_input(INPUT_POST, 'first_name', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $last_name = filter_input(INPUT_POST, 'last_name', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $alias = filter_input(INPUT_POST, 'alias', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $first_name = trim(filter_input(INPUT_POST, 'first_name', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+        $last_name = trim(filter_input(INPUT_POST, 'last_name', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+        $alias = trim(filter_input(INPUT_POST, 'alias', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
         $date_of_birth = $_POST['date_of_birth'];
         $height_cm = filter_input(INPUT_POST, 'height_cm', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
         $reach_cm = filter_input(INPUT_POST, 'reach_cm', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
@@ -175,9 +175,9 @@ if ($_POST['action'] === 'Add Boxer') {
     if ($_POST && !empty($_POST['first_name']) && !empty($_POST['last_name'])) {
 
         // santizing...
-        $first_name = filter_input(INPUT_POST, 'first_name', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $last_name = filter_input(INPUT_POST, 'last_name', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $alias = filter_input(INPUT_POST, 'alias', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $first_name = trim(filter_input(INPUT_POST, 'first_name', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+        $last_name = trim(filter_input(INPUT_POST, 'last_name', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+        $alias = trim(filter_input(INPUT_POST, 'alias', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
         $date_of_birth = $_POST['date_of_birth'];
         $height_cm = filter_input(INPUT_POST, 'height_cm', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
         $reach_cm = filter_input(INPUT_POST, 'reach_cm', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
@@ -336,7 +336,7 @@ if ($_POST['action'] === 'Add Boxer') {
 
         <?php else: ?>
             <h3>Error submitting data!</h3>
-            <p>Please ensure all required fields are filled in</p>
+            <p>Please ensure all required fields are filled in and correct</p>
         <?php endif ?>
     </div>
     <a href="admin-hub.php">Back to Admin</a>

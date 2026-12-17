@@ -46,6 +46,7 @@ if (!$row) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css" />
     <title><?= $row['first_name'] ?> <?= $row['last_name'] ?></title>
 </head>
 
@@ -71,9 +72,6 @@ if (!$row) {
     <p>Height: <?= $row['height_cm'] ?></p>
     <p>Reach: <?= $row['reach_cm'] ?></p>
 
-    <form action="processBoxer.php" method="post">
-        <button type="submit" name="action" value="Delete Boxer">delete</button>
-    </form>
 
 
 </body>

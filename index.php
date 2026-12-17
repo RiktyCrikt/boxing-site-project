@@ -22,6 +22,7 @@ $statement->execute();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homepage - New Winnipeg Boxing Club</title>
+    <link rel="stylesheet" href="main.css" />
 </head>
 
 <body>
@@ -30,7 +31,7 @@ $statement->execute();
         <ul>
             <?php while ($row = $statement->fetch()): ?>
                 <li class="blog-post">
-                    <h3 class="post-title"><a href='post.php?id=<?= $row['id'] ?>'><?= $row['title'] ?></a></h3>
+                    <h3 class="post-title"><a href='post.php?id=<?= (int)$row['id'] ?>'><?= $row['title'] ?></a></h3>
                     <small>
                         <?php
                         $date = date_create($row['stamp']);

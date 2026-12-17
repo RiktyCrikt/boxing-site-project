@@ -29,23 +29,29 @@ $row = $statement->fetch();
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="main.css">
-    <title>My Blog Post! - <?= $row['title'] ?></title>
+    <title><?= $row['title'] ?> | New Winnipeg Boxing Club</title>
 </head>
 
 <body>
     <!-- Remember that alternative syntax is good and html inside php is bad -->
-    <h2 class="post-title"><?= $row['title'] ?></h2>
-    <small>
-        <?php
-        $date = date_create($row['stamp']);
-        echo date_format($date, "F j, Y, g:i a");
-        ?>
-    </small>
+    <main class="post-page">
+        <article class="full-post">
+            <h2 class="post-title"><?= $row['title'] ?></h2>
+            <small class="post-date">
+                <?php
+                $date = date_create($row['stamp']);
+                echo date_format($date, "F j, Y, g:i a");
+                ?>
+            </small>
 
-    <?php $content = nl2br($row['content']) ?>
-    <div class="post_Content">
-        <p><?= $content ?></p>
-    </div>
+            <?php $content = nl2br($row['content']) ?>
+            <div class="post-content">
+                <p><?= $content ?></p>
+            </div>
+        </article>
+
+    </main>
+
 
 </body>
 
