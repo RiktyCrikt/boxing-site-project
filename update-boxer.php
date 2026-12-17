@@ -58,7 +58,7 @@ if (isset($_GET['boxer_id'])) {
 <body>
     <!-- Remember that alternative syntax is good and html inside php is bad -->
     <?php if ($boxer_id): ?>
-        <form method="post" action="processBoxer.php" enctype="multipart/form-data">
+        <form method="post" class="boxer-form" action="processBoxer.php" enctype="multipart/form-data">
             <fieldset>
                 <legend>Update Boxer:</legend>
 

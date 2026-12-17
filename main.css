@@ -372,3 +372,228 @@ body > h2 {
 .boxer-item:hover small {
   color: #ccc;
 }
+
+/* Boxer Profile Page */
+
+.boxer-profile {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: white;
+  border-top: 5px solid #c91e25;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.boxer-profile h1 {
+  font-size: 32px;
+  color: #151515;
+  margin: 0 0 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Picture and Statistics */
+
+.boxer-details {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+#boxer_pic {
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.boxer-stats {
+  flex: 1;
+  min-width: 0;
+}
+
+.boxer-stats p {
+  margin: 0;
+  padding: 12px 15px;
+  font-size: 16px;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+}
+
+.boxer-stats p:nth-child(odd) {
+  background-color: #f4f4f4;
+}
+
+.boxer-stats strong {
+  color: #151515;
+}
+
+.edit-link {
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+.edit-link a {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #c91e25;
+  border: 1px solid #c91e25;
+  border-radius: 4px;
+  padding: 5px 12px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: 0.2s ease;
+}
+
+.edit-link a:hover {
+  background-color: #c91e25;
+  color: white;
+  text-decoration: none;
+}
+
+/* Boxer Form */
+.boxer-form {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: white;
+  border-top: 5px solid #c91e25;
+  border-radius: 6px;
+}
+
+/* Fieldsets */
+.boxer-form fieldset {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.boxer-form > fieldset {
+  border: none;
+}
+
+.boxer-form legend {
+  font-size: 20px;
+  font-weight: bold;
+  color: #c91e25;
+}
+
+/* Labels */
+.boxer-form p label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+/* Input Fields */
+.boxer-form input:not([type="radio"]),
+.boxer-form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+/* Radio Buttons */
+.boxer-form input[type="radio"] {
+  accent-color: #c91e25;
+}
+
+.boxer-form input[type="radio"] + label {
+  margin-right: 10px;
+}
+
+/* Submit Button */
+.boxer-form input[type="submit"] {
+  background-color: #c91e25;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boxer-form input[type="submit"]:hover {
+  background-color: #991b1b;
+}
+
+.boxer-form input[value="Update Boxer"] {
+  background-color: #151515;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.boxer-form input[value="Update Boxer"]:hover {
+  background-color: #333;
+}
+
+.boxer-form input[value="Delete Boxer"] {
+  background-color: #c91e25;
+  color: white;
+}
+
+.boxer-form input[value="Delete Boxer"]:hover {
+  background-color: #991b1b;
+}
+
+/* Post Form */
+
+.post-form {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: white;
+  border-top: 5px solid #c91e25;
+  border-radius: 6px;
+}
+
+.post-form fieldset {
+  border: none;
+  padding: 15px;
+  min-width: 0;
+}
+
+.post-form legend {
+  font-size: 26px;
+  font-weight: bold;
+  color: #c91e25;
+}
+
+.post-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.post-form input,
+.post-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.post-form textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.post-form input[type="submit"] {
+  background-color: #c91e25;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.post-form input[type="submit"]:hover {
+  background-color: #991b1b;
+}

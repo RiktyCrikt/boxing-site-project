@@ -51,27 +51,45 @@ if (!$row) {
 </head>
 
 <body>
-    <?php if ($row['alias'] != ''): ?>
-        <h1> <?= $row['first_name'] ?> "<?= $row['alias'] ?>" <?= $row['last_name'] ?> <sub><a href="update-boxer.php?boxer_id=<?= $row['boxer_id'] ?>">(edit)</a>
-            </sub></h1>
-    <?php else: ?>
-        <h1> <?= $row['first_name'] ?> <?= $row['last_name'] ?><small><a href="update-boxer.php?boxer_id=<?= $row['boxer_id'] ?>">(edit)</a>
-            </small></h1>
-    <?php endif ?>
 
-    <?php if ($row['file_name']): ?>
-        <img id=boxer_pic src="./uploads/<?= $row['file_name'] ?>" alt="<?= $row['first_name'] ?> <?= $row['alias'] ?> <?= $row['last_name'] ?>">
-    <?php endif ?>
-    <p>Status: <?= $row['status'] ?></p>
-    <p>Record: <?= $row['wins'] ?>-<?= $row['losses'] ?>-<?= $row['draws'] ?> (<?= $row['knockouts'] ?> KO, <?= $row['no_contests'] ?> NC)</p>
-    <p>Nationality: <?= $row['country_name'] ?> (<?= $row['country_code'] ?>)</p>
-    <p>Sex: <?= $row['sex'] ?></p>
-    <p>Date of Birth: <?= $row['date_of_birth'] ?> (<?= $row['age'] ?>)</p>
-    <p>Division: <?= $row['division_name'] ?> </p>
-    <p>Stance: <?= $row['stance'] ?></p>
-    <p>Height: <?= $row['height_cm'] ?></p>
-    <p>Reach: <?= $row['reach_cm'] ?></p>
 
+
+    <main class="boxer-profile">
+        <?php if ($row['alias'] != ''): ?>
+            <h1> <?= $row['first_name'] ?> "<?= $row['alias'] ?>" <?= $row['last_name'] ?> <sub class="edit-link"><a href="update-boxer.php?boxer_id=<?= $row['boxer_id'] ?>">edit</a>
+                </sub></h1>
+        <?php else: ?>
+            <h1> <?= $row['first_name'] ?> <?= $row['last_name'] ?><small><a href="update-boxer.php?boxer_id=<?= $row['boxer_id'] ?>">(edit)</a>
+                </small></h1>
+        <?php endif ?>
+
+        <div class="boxer-details">
+            <?php if ($row['file_name']): ?>
+                <img id=boxer_pic src="./uploads/<?= $row['file_name'] ?>" alt="<?= $row['first_name'] ?> <?= $row['alias'] ?> <?= $row['last_name'] ?>">
+            <?php endif ?>
+            <div class="boxer-stats">
+                <p><strong>Status:</strong> <?= $row['status'] ?></p>
+
+                <p><strong>Record:</strong> <?= $row['wins'] ?>-<?= $row['losses'] ?>-<?= $row['draws'] ?>
+                    (<?= $row['knockouts'] ?> KO, <?= $row['no_contests'] ?> NC)</p>
+
+                <p><strong>Nationality:</strong> <?= $row['country_name'] ?> (<?= $row['country_code'] ?>)</p>
+
+                <p><strong>Sex:</strong> <?= $row['sex'] ?></p>
+
+                <p><strong>Date of Birth:</strong> <?= $row['date_of_birth'] ?> (<?= $row['age'] ?>)</p>
+
+                <p><strong>Division:</strong> <?= $row['division_name'] ?></p>
+
+                <p><strong>Stance:</strong> <?= $row['stance'] ?></p>
+
+                <p><strong>Height:</strong> <?= $row['height_cm'] ?> cm</p>
+
+                <p><strong>Reach:</strong> <?= $row['reach_cm'] ?> cm</p>
+            </div>
+
+        </div>
+    </main>
 
 
 </body>

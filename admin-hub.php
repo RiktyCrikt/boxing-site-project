@@ -35,11 +35,8 @@ require('authenticate.php');
             <a href="boxers_admin.php">
                 <h3>Update/Delete Profiles</h3>
             </a>
-            <a href="">
+            <a href="newPost.php">
                 <h3>Create Post</h3>
-            </a>
-            <a href="">
-                <h3>Update/Delete Post</h3>
             </a>
         </section>
     </main>

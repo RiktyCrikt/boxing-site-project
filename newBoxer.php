@@ -80,7 +80,7 @@ if ($image_upload_detected) {
 <body>
     <!-- Remember that alternative syntax is good and html inside php is bad -->
 
-    <form method="post" action="processBoxer.php" enctype="multipart/form-data">
+    <form method="post" action="processBoxer.php" class="boxer-form" enctype="multipart/form-data">
         <fieldset>
             <legend>New Boxer:</legend>
 
