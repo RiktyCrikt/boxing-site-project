@@ -325,22 +325,27 @@ if ($_POST['action'] === 'Add Boxer') {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="main.css">
-    <title>Process Post</title>
+    <title>Process Boxer</title>
 </head>
 
 <body>
-    <!-- Remember that alternative syntax is good and html inside php is bad -->
+
     <div class="submit-message">
 
-        <?php if (isset($success)): ?>
-            <h1>Succesful Process!</h1>
+        <?php if (isset($success) && $success): ?>
+
+            <h1>Successful Process!</h1>
 
         <?php else: ?>
+
             <h3>Error submitting data!</h3>
-            <p>Please ensure all required fields are filled in and correct</p>
-        <?php endif ?>
+            <p>Please ensure all required fields are filled in and correct.</p>
+
+        <?php endif; ?>
+
+        <a href="admin-hub.php">Back to Admin</a>
+
     </div>
-    <a href="admin-hub.php">Back to Admin</a>
 
 </body>
 

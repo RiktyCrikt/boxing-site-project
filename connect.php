@@ -2,6 +2,11 @@
 define('DB_DSN', 'mysql:host=localhost;dbname=serverside');
 define('DB_USER', 'serveruser');
 define('DB_PASS', 'gorgonzola7!');
+// define('DB_DSN', 'mysql:host=YOUR_HOST;dbname=YOUR_DATABASE;charset=utf8mb4');
+// define('DB_USER', 'YOUR_USERNAME');
+// define('DB_PASS', 'YOUR_PASSWORD');
+
+// $db = new PDO(DB_DSN, DB_USER, DB_PASS);
 
 try {
     $db = new PDO(DB_DSN, DB_USER, DB_PASS);

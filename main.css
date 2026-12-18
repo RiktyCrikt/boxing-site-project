@@ -597,3 +597,29 @@ body > h2 {
 .post-form input[type="submit"]:hover {
   background-color: #991b1b;
 }
+/* ProcessBoxer */
+
+div.submit-message {
+  max-width: 500px;
+  margin: 100px auto;
+  padding: 30px;
+  background-color: #1e1e1e;
+  color: white;
+  border-top: 4px solid #c62828;
+  border-radius: 8px;
+  text-align: center;
+}
+
+div.submit-message a {
+  display: inline-block;
+  background-color: #c62828;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 15px;
+}
+
+div.submit-message a:hover {
+  background-color: #a51d1d;
+}

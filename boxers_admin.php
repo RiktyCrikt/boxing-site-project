@@ -1,7 +1,9 @@
 <?php
+
+include('header.php');
 require('connect.php');
 require('authenticate.php');
-include('header.php');
+
 
 
 $filter = filter_input(INPUT_GET, 'sort', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?? 'first_last';
